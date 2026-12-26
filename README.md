@@ -25,12 +25,10 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-3. (Optional) Create a `.env` file for your credentials:
+3. (Optional) Create a `.env` file for your credentials, then fill it in:
 
 ```bash
-WATTBOX_URL=http://172.16.19.184
-WATTBOX_USERNAME=your_username
-WATTBOX_PASSWORD=your_password
+cp .env.example .env
 ```
 
 ## Usage
@@ -55,16 +53,16 @@ python wattbox_controller.py --url http://172.16.19.184 --username admin --passw
 - `--url`, `-u`: WattBox base URL (default: `http://172.16.19.184` or `WATTBOX_URL`)
 - `--username`: Username (default: `wattbox` or `WATTBOX_USERNAME`)
 - `--password`: Password (default: `wattbox` or `WATTBOX_PASSWORD`)
-- `--outlet`, `-o`: Outlet number (required)
-- `--action`, `-a`: Action - `on`, `off`, or `reset` (default: `off`)
+- `--outlet`, `-o`: Outlet number (required, or set `WATTBOX_OUTLET`)
+- `--action`, `-a`: Action - `on`, `off`, or `reset` (default: `off` or `WATTBOX_ACTION`)
 - `--verbose`, `-v`: Show detailed output
 - `--help`, `-h`: Show help message
 
 ### Configuration Priority
 
 1. Command line arguments (highest priority)
-2. `.env` file variables
-3. Environment variables
+2. Environment variables
+3. `.env` file variables
 4. Default values
 
 ## Requirements
